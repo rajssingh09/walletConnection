@@ -1,0 +1,49 @@
+import React, { useState } from 'react'
+ import {ethers} from "ethers"
+const ConnectWallet = () => {
+ 
+const ConnectWallet = async()=>{
+const [walletaddress,setWalletAddress]=useState()
+ const wallet=async()=>{
+  try{
+        //metamask installation check
+        if(!window.ethereum){
+            throw new Error("Metamask is not installed")
+        }
+        const accounts = await window.ethereum.request({
+            method:'eth_requestAccounts'
+        })
+        const selectedAccount = accounts[0];
+        setWalletAddress(selectedAccount);
+
+        const chainIdHex = await window.ethereum.request({
+            method:'eth_chainId'
+        })
+        const chainId = parseInt(chainIdHex,16);
+        const provdier = new ethers.BrowserProvider(window.ethereum)
+        const signer = await provdier.getSigner()
+        const contractAddress = "0xCCC15B5CCAF92d34f3A99c2270920D3Fcf42c290";
+
+        const contractInstance = new ethers.Contract(contractAddress,abi,signer)
+        return {contractInstance,selectedAccount,chainId}
+    }catch(error){
+        console.error(error)
+        throw new Error
+    }
+
+ }
+    
+  
+} 
+  return (
+    <div className='flex items-center justify-center bg-zinc-500 h-screen w-screen'>
+      <div className='h-10 w-1/7 p-2 bg-zinc-400 hover:bg-zinc-700 rounded-2xl'>
+        <button onClick={}>
+         connect wallet
+        </button>
+      </div>
+    </div>
+  )
+}
+
+export default ConnectWallet

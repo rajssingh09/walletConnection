@@ -1,0 +1,28 @@
+import React from 'react'
+import { ethers } from 'ethers'
+
+const ConnectWallet = () => {
+
+const ConnecttoWallet=()=>{
+   try{
+    if(!window.ethereum){
+      alert()
+    }
+
+   }catch(error){
+    return 
+    console.log("Error In Wallet Connnection",error);
+   }
+  }
+  return (
+    <div className='flex bg-zinc-900 h-screen w-screen items-center justify-center'>
+      <div className='flex p-2 bg-zinc-400 h-10 w-1/10'>
+        <button onClick={ConnecttoWallet}>
+          Connect Wallet
+        </button>
+      </div>
+    </div>
+  )
+}
+
+export default ConnectWallet
